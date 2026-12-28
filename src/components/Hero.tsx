@@ -85,15 +85,15 @@ const Hero: React.FC = () => {
       }} />
 
       <motion.div variants={containerVariants} initial="hidden" animate="visible">
-        <motion.p variants={itemVariants} style={{
+        <motion.h1 variants={itemVariants} style={{
           color: 'white', fontWeight: '700', marginBottom: '2rem',
           textTransform: 'uppercase', letterSpacing: '0.4em',
           fontSize: '0.8rem', opacity: 0.5,
         }}>
           {t.hero.name}
-        </motion.p>
+        </motion.h1>
 
-        <motion.h1 variants={itemVariants}>
+        <motion.p className="headline" variants={itemVariants}>
           {t.hero.headline}{' '}
           <span style={{
             background: 'linear-gradient(90deg, #fff 0%, #666 100%)',
@@ -110,7 +110,7 @@ const Hero: React.FC = () => {
               animation: 'cursor-blink 0.8s steps(1) infinite',
             }} />
           </span>
-        </motion.h1>
+        </motion.p>
 
         <motion.p variants={itemVariants} style={{
           maxWidth: '700px', fontSize: '1.3rem',

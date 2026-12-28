@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itoua-lebo.vercel.app/sitemap.xml

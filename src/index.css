@@ -70,12 +70,12 @@ section {
   margin: 0 auto;
 }
 
-h1, h2, h3 {
+h1, h2, h3, .headline {
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 
-h1 { font-size: clamp(3.5rem, 10vw, 6rem); margin-bottom: 2rem; }
+.headline { font-size: clamp(3.5rem, 10vw, 6rem); margin-bottom: 2rem; }
 h2 { font-size: 3rem; margin-bottom: 4rem; text-align: center; }
 
 a { text-decoration: none; color: inherit; transition: var(--transition); }

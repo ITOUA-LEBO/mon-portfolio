@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { translations } from './translations';
 import type { Lang, Translations } from './translations';
+import { langOf, pathOf, titles } from '../seo';
 
 interface LangContextType {
   lang: Lang;
@@ -11,23 +12,21 @@ interface LangContextType {
 
 const LangContext = createContext<LangContextType | null>(null);
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'fr' || saved === 'en') return saved;
-    return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
-  });
+/** La langue vient de l'adresse : français sur « / », anglais sur « /en ». */
+export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLang] = useState<Lang>(() => initial ?? langOf(window.location.pathname));
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = titles[lang];
   }, [lang]);
 
   const toggle = () => {
-    setLang(prev => {
-      const next: Lang = prev === 'en' ? 'fr' : 'en';
-      localStorage.setItem('lang', next);
-      return next;
-    });
+    const next: Lang = lang === 'en' ? 'fr' : 'en';
+    // Le choix du visiteur passe avant la langue de son navigateur (voir vercel.json).
+    document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`;
+    window.history.replaceState(null, '', pathOf(next) + window.location.hash);
+    setLang(next);
   };
 
   return (
