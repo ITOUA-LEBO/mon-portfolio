@@ -120,7 +120,7 @@ const Hero: React.FC = () => {
           {t.hero.sub}
         </motion.p>
 
-        <motion.div variants={itemVariants} style={{ display: 'flex', gap: '2rem', justifyContent: 'center' }}>
+        <motion.div variants={itemVariants} style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(1rem, 3vw, 2rem)', justifyContent: 'center' }}>
           <motion.a href="#projects" className="btn btn-primary" whileHover={{ scale: 1.04, y: -3 }} whileTap={{ scale: 0.97 }}>
             {t.hero.cta_primary}
           </motion.a>

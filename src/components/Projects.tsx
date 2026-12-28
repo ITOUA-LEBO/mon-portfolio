@@ -37,6 +37,9 @@ const Projects: React.FC = () => {
               style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
             >
               <div>
+                {'image' in p && (
+                  <img src={p.image} alt={p.alt} width={1280} height={720} className="card-image" />
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
                   <span style={{
                     display: 'inline-block', padding: '5px 14px', borderRadius: '50px',

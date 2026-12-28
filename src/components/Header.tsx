@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '../i18n/LangContext';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 const Header: React.FC = () => {
   const { lang, t, toggle } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const isMobile = useIsMobile();
+  const solid = scrolled || (isMobile && menuOpen);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -42,9 +46,9 @@ const Header: React.FC = () => {
         width: '100%',
         zIndex: 1000,
         padding: '1.5rem 0',
-        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        backgroundColor: scrolled ? 'rgba(5,5,5,0.85)' : 'transparent',
+        borderBottom: solid ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
+        backdropFilter: solid ? 'blur(20px)' : 'none',
+        backgroundColor: solid ? (menuOpen ? 'rgba(5,5,5,0.96)' : 'rgba(5,5,5,0.85)') : 'transparent',
         transition: 'all 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
       initial={{ y: -80, opacity: 0 }}
@@ -67,8 +71,8 @@ const Header: React.FC = () => {
           NATHAN.
         </motion.div>
 
-        <ul style={{ display: 'flex', gap: '2.5rem', fontSize: '0.9rem', fontWeight: '600', listStyle: 'none', alignItems: 'center' }}>
-          {navItems.map((item, i) => {
+        <ul style={{ display: 'flex', gap: isMobile ? '0.75rem' : '2.5rem', fontSize: '0.9rem', fontWeight: '600', listStyle: 'none', alignItems: 'center' }}>
+          {!isMobile && navItems.map((item, i) => {
             const isActive = activeSection === item.href.replace('#', '');
             return (
               <motion.li
@@ -141,8 +145,35 @@ const Header: React.FC = () => {
               </motion.span>
             </motion.button>
           </motion.li>
+
+          {isMobile && (
+            <li>
+              <button
+                type="button"
+                className="menu-button"
+                aria-label={t.nav.menu}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                onClick={() => setMenuOpen(open => !open)}
+              >
+                <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  {menuOpen ? <path d="M4 4l14 14M18 4L4 18" /> : <path d="M3 7h16M3 15h16" />}
+                </svg>
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
+
+      {isMobile && menuOpen && (
+        <ul id="mobile-menu" className="mobile-menu">
+          {navItems.map(item => (
+            <li key={item.href}>
+              <a href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </motion.header>
   );
 };
