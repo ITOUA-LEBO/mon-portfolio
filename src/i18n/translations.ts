@@ -30,6 +30,7 @@ export const translations = {
     },
     projects: {
       title: 'Selected Work',
+      visit: 'View live',
       items: [
         {
           title: 'SWY OS',
@@ -54,6 +55,20 @@ export const translations = {
           description: 'Smart document management platform. Upload, classify, and query any file with AI — contracts, invoices, reports. Find anything in seconds, extract insights automatically.',
           tech: ['AI', 'OCR', 'Node.js', 'PostgreSQL'],
           type: 'In Development',
+        },
+        {
+          title: 'Afrithèque',
+          description: "Free digital library that puts Africa first. More than 800 open-licensed books and studies, sorted by category, to read online or offline.",
+          tech: ['React Native', 'Expo', 'TypeScript', 'Offline'],
+          type: 'Live',
+          url: 'https://bibliotheque-africaine.pages.dev',
+        },
+        {
+          title: 'Brazzaville 3D',
+          description: "Downtown Brazzaville recreated in 3D from real map data, playable in the browser. Explore on foot or by car, take taxi fares, and live through day, night, and rain.",
+          tech: ['JavaScript', 'Three.js', 'OpenStreetMap', 'Game'],
+          type: 'Live',
+          url: 'https://brazzaville-3d.pages.dev',
         },
       ],
     },
@@ -119,6 +134,7 @@ export const translations = {
     },
     projects: {
       title: 'Projets Sélectionnés',
+      visit: 'Voir en ligne',
       items: [
         {
           title: 'SWY OS',
@@ -143,6 +159,20 @@ export const translations = {
           description: "Plateforme intelligente de gestion documentaire. Uploadez, classifiez et interrogez n'importe quel fichier par IA — contrats, factures, rapports. Retrouvez tout en secondes, extrayez les insights automatiquement.",
           tech: ['IA', 'OCR', 'Node.js', 'PostgreSQL'],
           type: 'En développement',
+        },
+        {
+          title: 'Afrithèque',
+          description: "Bibliothèque numérique gratuite qui met l'Afrique d'abord. Plus de 800 livres et études sous licence libre, classés par catégorie, à lire en ligne ou sans connexion.",
+          tech: ['React Native', 'Expo', 'TypeScript', 'Hors ligne'],
+          type: 'En ligne',
+          url: 'https://bibliotheque-africaine.pages.dev',
+        },
+        {
+          title: 'Brazzaville 3D',
+          description: "Le centre-ville de Brazzaville recréé en 3D à partir de vraies données cartographiques, jouable dans le navigateur. On l'explore à pied ou en voiture, on fait le taxi, de jour, de nuit et sous la pluie.",
+          tech: ['JavaScript', 'Three.js', 'OpenStreetMap', 'Jeu'],
+          type: 'En ligne',
+          url: 'https://brazzaville-3d.pages.dev',
         },
       ],
     },

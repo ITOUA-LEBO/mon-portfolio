@@ -60,6 +60,17 @@ const Projects: React.FC = () => {
                     /{tech}
                   </span>
                 ))}
+                {'url' in p && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.projects.visit} : ${p.title}`}
+                    style={{ flexBasis: '100%', marginTop: '0.7rem', padding: '0.5rem 0', color: 'white', fontSize: '0.9rem', fontWeight: '700' }}
+                  >
+                    {t.projects.visit} ↗
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}
