@@ -47,6 +47,8 @@ export function head(lang: Lang): string {
     `<link rel="alternate" hreflang="fr" href="${SITE}/" />`,
     `<link rel="alternate" hreflang="en" href="${SITE}/en" />`,
     `<link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
+    // Preuve de propriété pour Google Search Console : à garder, sinon la validation saute.
+    `<meta name="google-site-verification" content="2Q5YwjNtoEV83wBBlsqyLfFM_Vldi5mVudvqMeWyIv8" />`,
     `<meta property="og:type" content="profile" />`,
     `<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'fr_FR'}" />`,
     `<meta property="og:url" content="${url}" />`,
